@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Screen Wake Lock Demo</title>
+</head>
+<body>
+
+<h1>Screen Wake Lock Demo</h1>
+
+<button id="start">Wake Lock ON</button>
+<button id="stop">Wake Lock OFF</button>
+
+<p id="status">停止中</p>
+
+<script>
+let wakeLock = null;
+
+const status = document.getElementById("status");
+
+async function startWakeLock() {
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+
+    status.textContent = "Wake Lock: ON";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = `Wake Lock取得失敗: ${error.message}`;
+  }
+}
+
+async function stopWakeLock() {
+  if (wakeLock) {
+    await wakeLock.release();
+    wakeLock = null;
+
+    status.textContent = "Wake Lock: OFF";
+  }
+}
+
+document
+  .getElementById("start")
+  .addEventListener("click", startWakeLock);
+
+document
+  .getElementById("stop")
+  .addEventListener("click", stopWakeLock);
+</script>
+
+</body>
+</html>
